@@ -5,6 +5,14 @@ const Portfolio = () => {
   const { colors } = useTheme();
   const projects = [
     {
+      title: 'Fordesh Africa',
+      description: 'A website for a clean-energy social enterprise bringing pellet-based cooking stoves to households across Nigeria.',
+      technologies: ['React', 'Responsive Design'],
+      icon: '🌱',
+      image: '/fordesh_africa.webp',
+      link: 'https://fordeshafrica.com/'
+    },
+    {
       title: 'E-Commerce Platform',
       description: 'A full-stack e-commerce solution with React, Node.js, and MongoDB.',
       technologies: ['React', 'Node.js', 'MongoDB', 'Stripe'],
@@ -33,8 +41,7 @@ const Portfolio = () => {
       description: 'A modern blog platform with CMS capabilities.',
       technologies: ['Next.js', 'Prisma', 'PostgreSQL'],
       icon: '📝',
-      image: '/blog.webp',
-      link: '#'
+      image: '/blog.webp'
     },
     {
       title: 'Hospital Management System',
@@ -49,8 +56,7 @@ const Portfolio = () => {
       description: 'Real-time chat application with multiple rooms.',
       technologies: ['Socket.io', 'Express', 'React'],
       icon: '💬',
-      image: '/chat.webp',
-      link: '#'
+      image: '/chat.webp'
     }
   ];
 
@@ -96,15 +102,17 @@ const Portfolio = () => {
                     </span>
                   ))}
                 </div>
-                <a 
-                  href={project.link} 
-                  target="_blank" 
-                  rel="noopener noreferrer" 
-                  className="font-medium hover:opacity-80 transition"
-                  style={{ color: colors.accent }}
-                >
-                  View Project →
-                </a>
+                {project.link && (
+                  <a 
+                    href={project.link} 
+                    target="_blank" 
+                    rel="noopener noreferrer" 
+                    className="font-medium hover:opacity-80 transition"
+                    style={{ color: colors.accent }}
+                  >
+                    View Project →
+                  </a>
+                )}
               </div>
             </div>
           ))}
