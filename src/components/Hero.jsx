@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import CommandLine from './CommandLine';
+import Logo from './Logo';
 import Pane from './Pane';
-import PixelLogo from './PixelLogo';
 import Prompt from './Prompt';
 
 const FULL_NAME = 'Progress Ada Onuoha';
@@ -55,7 +55,7 @@ const Hero = () => {
             </div>
           </div>
           <div>
-            <PixelLogo className="mb-8 hidden w-full max-w-xs text-accent lg:block" />
+            <Logo animated className="mb-8 hidden w-full max-w-xs text-accent lg:block" />
             <dl className="space-y-1">
               {FACTS.map(([key, value]) => (
                 <div key={key} className="flex gap-4">

@@ -1,11 +1,14 @@
 import React from 'react';
 import { SECTIONS, SOCIALS } from '../data/site';
+import Logo from './Logo';
 
 const Footer = () => (
   <footer className="mt-12 border-t border-line py-8 text-dim">
     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <div className="flex flex-col items-center justify-between gap-6 md:flex-row">
-        <a href="#home" className="font-display text-2xl font-bold text-accent">aDA</a>
+        <a href="#home" aria-label="Ada, home" className="text-accent">
+          <Logo className="h-7" />
+        </a>
         <div className="flex flex-wrap justify-center gap-x-6 gap-y-2">
           {SECTIONS.map(({ id, label }) => (
             <a key={id} href={`#${id}`} className="transition-colors hover:text-accent">{label}</a>

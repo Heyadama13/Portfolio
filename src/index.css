@@ -10,6 +10,7 @@
   --accent: #d4a5a5;
   --accent-strong: #e6bcbc;
   --line: rgba(212, 165, 165, 0.32);
+  --logo-node: #f5e6e0;
 }
 
 :root[data-theme='light'] {
@@ -21,6 +22,7 @@
   --accent: #945252;
   --accent-strong: #7a3f3f;
   --line: rgba(148, 82, 82, 0.38);
+  --logo-node: #2d2d2d;
 }
 
 @theme inline {
@@ -114,6 +116,29 @@
     vertical-align: -0.12em;
     background-color: var(--accent);
     animation: blink 1.06s steps(1) infinite;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .logo-draw path[pathLength] {
+    stroke-dasharray: 1;
+    animation: draw 1.4s ease-out backwards;
+  }
+
+  .logo-draw .logo-nodes {
+    animation: appear 0.3s ease-out 1.3s backwards;
+  }
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
   }
 }
 
