@@ -1,31 +1,159 @@
 @import "tailwindcss";
 
-@keyframes fadeIn {
+/* Colours follow data-theme on <html>, which ThemeContext sets. */
+:root {
+  color-scheme: dark;
+  --bg: #1f1d1d;
+  --bg-raised: #2d2a2a;
+  --text: #f5e6e0;
+  --text-dim: #b8a9a9;
+  --accent: #d4a5a5;
+  --accent-strong: #e6bcbc;
+  --line: rgba(212, 165, 165, 0.32);
+  --logo-node: #f5e6e0;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f8f4f2;
+  --bg-raised: #ede8e5;
+  --text: #2d2d2d;
+  --text-dim: #6b5b5b;
+  --accent: #945252;
+  --accent-strong: #7a3f3f;
+  --line: rgba(148, 82, 82, 0.38);
+  --logo-node: #2d2d2d;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-raised: var(--bg-raised);
+  --color-text: var(--text);
+  --color-dim: var(--text-dim);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-line: var(--line);
+  --font-display: 'Orbitron', sans-serif;
+  --font-mono: 'Share Tech Mono', ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: var(--font-mono);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    transition: background-color 0.3s, color 0.3s;
+  }
+
+  ::selection {
+    background-color: var(--accent);
+    color: var(--bg);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    padding: 0.7rem 1.4rem;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    transition: background-color 0.15s, color 0.15s;
+  }
+
+  .btn-solid,
+  .btn:hover:not(:disabled) {
+    background-color: var(--accent);
+    color: var(--bg);
+  }
+
+  .btn-solid:hover:not(:disabled) {
+    background-color: var(--accent-strong);
+    border-color: var(--accent-strong);
+  }
+
+  .btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .field {
+    width: 100%;
+    padding: 0.7rem 0.9rem;
+    border: 1px solid var(--line);
+    background-color: var(--bg-raised);
+    color: var(--text);
+  }
+
+  .field:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: inset 3px 0 0 var(--accent);
+  }
+
+  .cursor {
+    display: inline-block;
+    width: 0.55em;
+    height: 1em;
+    vertical-align: -0.12em;
+    background-color: var(--accent);
+    animation: blink 1.06s steps(1) infinite;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .logo-draw path[pathLength] {
+    stroke-dasharray: 1;
+    animation: draw 1.4s ease-out backwards;
+  }
+
+  .logo-draw .logo-nodes {
+    animation: appear 0.3s ease-out 1.3s backwards;
+  }
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes appear {
   from {
     opacity: 0;
   }
-  to {
-    opacity: 1;
-  }
 }
 
-@keyframes fadeInUp {
-  from {
+@keyframes blink {
+  50% {
     opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
   }
 }
 
-.animate-fade-in {
-  animation: fadeIn 1s ease-out 2s forwards;
-  opacity: 0;
-}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 
-.animate-fade-in-up {
-  animation: fadeInUp 1s ease-out 2.5s forwards;
-  opacity: 0;
+  .cursor {
+    animation: none;
+  }
 }
