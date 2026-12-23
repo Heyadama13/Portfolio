@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import { useTheme } from '../context/ThemeContext';
 
 const Hero = () => {
@@ -51,13 +52,13 @@ const Hero = () => {
           >
             View My Work
           </a>
-          <a 
-            href="/cv" 
+          <Link 
+            to="/cv" 
             className="border-2 px-8 py-3 rounded-full font-semibold transition duration-300 hover:opacity-90"
             style={{ borderColor: colors.accent, color: colors.accent }}
           >
             View CV
-          </a>
+          </Link>
         </div>
       </div>
     </section>
