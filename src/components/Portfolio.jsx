@@ -1,6 +1,8 @@
 import React from 'react';
+import { useTheme } from '../context/ThemeContext';
 
 const Portfolio = () => {
+  const { colors } = useTheme();
   const projects = [
     {
       title: 'E-Commerce Platform',
@@ -8,15 +10,15 @@ const Portfolio = () => {
       technologies: ['React', 'Node.js', 'MongoDB', 'Stripe'],
       icon: '🛒',
       image: '/eccomerce.webp',
-      link: '#'
+      link: 'https://noir-ecommerce-site.netlify.app/'
     },
     {
-      title: 'Task Management App',
-      description: 'A collaborative task management application with real-time updates.',
-      technologies: ['React', 'Firebase', 'Tailwind CSS'],
-      icon: '✅',
-      image: '/task_management.webp',
-      link: '#'
+      title: 'MathHub - AI Math Calculator',
+      description: 'An intelligent math assistant powered by AI that solves equations, simplifies expressions, derives, and integrates with step-by-step solutions.',
+      technologies: ['React', 'AI/ML', 'Tailwind CSS'],
+      icon: '🧮',
+      image: '/mathbub.png',
+      link: 'https://mathhubassistant.netlify.app/'
     },
     {
       title: 'Weather Dashboard',
@@ -24,7 +26,7 @@ const Portfolio = () => {
       technologies: ['JavaScript', 'OpenWeather API', 'Chart.js'],
       icon: '🌤️',
       image: '/weather_dashboard.webp',
-      link: '#'
+      link: 'https://adama-weather-app.netlify.app/'
     },
     {
       title: 'Blog Platform',
@@ -53,16 +55,27 @@ const Portfolio = () => {
   ];
 
   return (
-    <section id="portfolio" className="py-20 bg-[#3D3D3D] text-[#F5E6E0]">
+    <section 
+      id="portfolio" 
+      className="py-20 transition-colors duration-300"
+      style={{ backgroundColor: colors.bgSecondary, color: colors.text }}
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
-          <h2 className="text-4xl font-bold mb-4 text-[#D4A5A5]">Portfolio</h2>
-          <p className="text-[#B8A9A9] text-lg">Some of my recent work</p>
+          <h2 className="text-4xl font-bold mb-4" style={{ color: colors.accent }}>Portfolio</h2>
+          <p className="text-lg" style={{ color: colors.textSecondary }}>Some of my recent work</p>
         </div>
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
           {projects.map((project, index) => (
-            <div key={index} className="bg-[#2D2D2D] rounded-lg overflow-hidden hover:scale-105 transition duration-300 shadow-md border border-[#D4A5A5]/30">
-              <div className="h-48 bg-[#3D3D3D] flex items-center justify-center overflow-hidden">
+            <div 
+              key={index} 
+              className="rounded-lg overflow-hidden hover:scale-105 transition duration-300 shadow-md"
+              style={{ backgroundColor: colors.bg, border: `1px solid ${colors.border}` }}
+            >
+              <div 
+                className="h-48 flex items-center justify-center overflow-hidden"
+                style={{ backgroundColor: colors.bgSecondary }}
+              >
                 {project.image ? (
                   <img src={project.image} alt={project.title} className="w-full h-full object-cover" />
                 ) : (
@@ -70,16 +83,26 @@ const Portfolio = () => {
                 )}
               </div>
               <div className="p-6">
-                <h3 className="text-xl font-semibold mb-2 text-[#C48B8B]">{project.title}</h3>
-                <p className="text-[#E8D8D8] mb-4">{project.description}</p>
+                <h3 className="text-xl font-semibold mb-2" style={{ color: colors.accentDark }}>{project.title}</h3>
+                <p className="mb-4" style={{ color: colors.textMuted }}>{project.description}</p>
                 <div className="flex flex-wrap gap-2 mb-4">
                   {project.technologies.map((tech, techIndex) => (
-                    <span key={techIndex} className="bg-[#D4A5A5] text-[#2D2D2D] text-xs px-2 py-1 rounded">
+                    <span 
+                      key={techIndex} 
+                      className="text-xs px-2 py-1 rounded"
+                      style={{ backgroundColor: colors.accent, color: colors.bg }}
+                    >
                       {tech}
                     </span>
                   ))}
                 </div>
-                <a href={project.link} target="_blank" rel="noopener noreferrer" className="text-[#D4A5A5] hover:text-[#C48B8B] font-medium">
+                <a 
+                  href={project.link} 
+                  target="_blank" 
+                  rel="noopener noreferrer" 
+                  className="font-medium hover:opacity-80 transition"
+                  style={{ color: colors.accent }}
+                >
                   View Project →
                 </a>
               </div>
