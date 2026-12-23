@@ -22,10 +22,7 @@ const About = () => (
           <h3 className="mb-4 font-display text-xl font-semibold text-accent">Skills & Technologies</h3>
           <ul className="grid gap-x-6 gap-y-2 sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2">
             {SKILLS.map((skill) => (
-              <li key={skill}>
-                <span aria-hidden="true" className="text-dim">[<span className="text-accent"> ok </span>] </span>
-                {skill}
-              </li>
+              <li key={skill}>{skill}</li>
             ))}
           </ul>
         </Pane>
