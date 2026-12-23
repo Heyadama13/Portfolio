@@ -29,7 +29,7 @@ const Hero = () => {
 
   return (
     <section id="home" className="mx-auto flex min-h-screen max-w-7xl items-center px-4 pt-24 pb-12 sm:px-6 lg:px-8">
-      <Pane title="ada@accra: ~" className="w-full">
+      <Pane title="ada@dev: ~" className="w-full">
         <div className="grid gap-12 px-5 py-10 md:px-8 lg:grid-cols-[1.7fr_1fr] lg:items-center lg:py-16">
           <div>
             <Prompt>whoami</Prompt>

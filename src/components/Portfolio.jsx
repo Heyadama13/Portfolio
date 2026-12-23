@@ -32,23 +32,11 @@ const PROJECTS = [
     link: 'https://adama-weather-app.netlify.app/'
   },
   {
-    title: 'Blog Platform',
-    description: 'A modern blog platform with CMS capabilities.',
-    technologies: ['Next.js', 'Prisma', 'PostgreSQL'],
-    image: '/blog.webp'
-  },
-  {
     title: 'Hospital Management System',
     description: 'A comprehensive hospital management system for managing patients, staff, and appointments.',
     technologies: ['React', 'Node.js', 'MongoDB'],
     image: '/hospital.webp',
     link: 'https://hospitalmanagamentsystem.netlify.app/'
-  },
-  {
-    title: 'Chat Application',
-    description: 'Real-time chat application with multiple rooms.',
-    technologies: ['Socket.io', 'Express', 'React'],
-    image: '/chat.webp'
   }
 ];
 
@@ -56,26 +44,20 @@ const Portfolio = () => (
   <section id="portfolio" className="py-20">
     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <SectionHeading command="ls projects/" title="Portfolio" subtitle="Some of my recent work" />
-      <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-        {PROJECTS.map((project, index) => (
-          // The first project fills a whole row, with its picture beside the text on wide screens.
+      {/* Flex rather than grid, so that a last row that isn't full is centred. */}
+      <div className="flex flex-wrap justify-center gap-8">
+        {PROJECTS.map((project) => (
           <article
             key={project.title}
-            className={`flex flex-col border border-line transition-colors hover:border-accent ${
-              index === 0 ? 'md:col-span-2 lg:col-span-3 lg:flex-row' : ''
-            }`}
+            className="flex w-full flex-col border border-line transition-colors hover:border-accent md:w-[calc((100%-2rem)/2)] lg:w-[calc((100%-4rem)/3)]"
           >
             <img
               src={project.image}
               alt=""
-              className={`w-full border-b border-line object-cover ${
-                index === 0 ? 'h-52 md:h-80 lg:h-auto lg:max-h-96 lg:w-1/2 lg:border-r lg:border-b-0' : 'h-52'
-              }`}
+              className="h-52 w-full border-b border-line object-cover"
             />
-            <div className={`flex flex-1 flex-col p-6 ${index === 0 ? 'lg:justify-center lg:p-10' : ''}`}>
-              <h3 className={`mb-2 font-display font-semibold text-accent ${index === 0 ? 'text-xl md:text-3xl' : 'text-lg'}`}>
-                {project.title}
-              </h3>
+            <div className="flex flex-1 flex-col p-6">
+              <h3 className="mb-2 font-display text-lg font-semibold text-accent">{project.title}</h3>
               <p className="mb-4">{project.description}</p>
               <ul className="flex flex-wrap gap-x-3 text-dim">
                 {project.technologies.map((tech) => (
@@ -88,9 +70,7 @@ const Portfolio = () => (
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`View Project: ${project.title}`}
-                  className={`inline-flex items-center gap-1.5 self-start pt-5 text-accent underline underline-offset-4 hover:text-accent-strong ${
-                    index === 0 ? '' : 'mt-auto'
-                  }`}
+                  className="mt-auto inline-flex items-center gap-1.5 self-start pt-5 text-accent underline underline-offset-4 hover:text-accent-strong"
                 >
                   View Project
                   <FiArrowUpRight aria-hidden="true" />
