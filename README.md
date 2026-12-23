@@ -1,12 +1,27 @@
-# React + Vite
+# Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+The personal portfolio site of Progress Ada Onuoha, a full stack developer based in Accra, Ghana.
 
-Currently, two official plugins are available:
+Built with React, Vite and Tailwind CSS.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Run it locally
 
-## Expanding the ESLint configuration
+You need Node.js 18 or later.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```sh
+npm install
+npm run dev
+```
+
+## Other commands
+
+| Command | What it does |
+| --- | --- |
+| `npm run build` | Builds the site into `dist/` |
+| `npm run preview` | Serves the built site locally |
+| `npm run lint` | Checks the code with ESLint |
+
+## Where things are
+
+- `src/components/` has one file for each section of the page. The project list is in `Portfolio.jsx` and the contact details are in `Contact.jsx`.
+- `public/` has the images and the résumé.
