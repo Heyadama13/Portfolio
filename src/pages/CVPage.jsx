@@ -1,9 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { useTheme } from '../context/ThemeContext';
+import { FiArrowLeft, FiDownload } from 'react-icons/fi';
+import Pane from '../components/Pane';
 
 const CVPage = () => {
-  const { colors } = useTheme();
   const [isLoading, setIsLoading] = useState(true);
   const [pdfLoaded, setPdfLoaded] = useState(false);
   const [minTimeElapsed, setMinTimeElapsed] = useState(false);
@@ -22,84 +22,38 @@ const CVPage = () => {
   }, [pdfLoaded, minTimeElapsed]);
 
   return (
-    <div 
-      className="min-h-screen pt-20 pb-8 transition-colors duration-300"
-      style={{ backgroundColor: colors.bg, color: colors.text }}
-    >
-      <div className="max-w-6xl mx-auto px-4">
-        <div className="flex justify-between items-center mb-6">
-          <Link 
-            to="/"
-            className="flex items-center gap-2 px-4 py-2 rounded-full font-semibold transition duration-300 hover:opacity-80"
-            style={{ backgroundColor: colors.accent, color: colors.bg }}
-          >
-            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
-            </svg>
-            Back to Home
-          </Link>
-          <a 
-            href="/Progress Ada Onuoha Resume.pdf"
-            download="Progress Ada Onuoha Resume.pdf"
-            className="flex items-center gap-2 px-4 py-2 rounded-full font-semibold transition duration-300 hover:opacity-80 border-2"
-            style={{ borderColor: colors.accent, color: colors.accent }}
-          >
-            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-            </svg>
-            Download CV
-          </a>
-        </div>
-        <div 
-          className="rounded-lg overflow-hidden shadow-2xl relative"
-          style={{ backgroundColor: colors.bgSecondary }}
-        >
-          {isLoading && (
-            <div 
-              className="absolute inset-0 flex flex-col items-center justify-center gap-4"
-              style={{ backgroundColor: colors.bgSecondary }}
-            >
-              <div className="relative">
-                <div 
-                  className="w-16 h-16 rounded-full animate-spin"
-                  style={{ 
-                    border: `4px solid ${colors.border}`,
-                    borderTopColor: colors.accent 
-                  }}
-                />
-                <div 
-                  className="absolute inset-2 rounded-full animate-spin"
-                  style={{ 
-                    border: `4px solid ${colors.border}`,
-                    borderBottomColor: colors.accentDark,
-                    animationDirection: 'reverse',
-                    animationDuration: '0.8s'
-                  }}
-                />
-              </div>
-              <p 
-                className="text-lg font-medium animate-pulse"
-                style={{ color: colors.textSecondary }}
-              >
-                Loading CV...
-              </p>
-            </div>
-          )}
-          <iframe
-            src="/Progress Ada Onuoha Resume.pdf"
-            className="w-full"
-            style={{ 
-              height: 'calc(100vh - 180px)', 
-              minHeight: '600px',
-              opacity: isLoading ? 0 : 1,
-              transition: 'opacity 0.3s ease-in-out'
-            }}
-            title="CV - Progress Ada Onuoha"
-            onLoad={() => setPdfLoaded(true)}
-          />
-        </div>
+    <main className="mx-auto min-h-screen max-w-6xl px-4 py-8">
+      <h1 className="sr-only">CV of Progress Ada Onuoha</h1>
+      <div className="mb-10 flex flex-wrap items-center justify-between gap-4">
+        <Link to="/" className="btn btn-solid">
+          <FiArrowLeft aria-hidden="true" className="h-5 w-5" />
+          Back to Home
+        </Link>
+        <a href="/Progress Ada Onuoha Resume.pdf" download="Progress Ada Onuoha Resume.pdf" className="btn">
+          <FiDownload aria-hidden="true" className="h-5 w-5" />
+          Download CV
+        </a>
       </div>
-    </div>
+      <Pane title="ada@accra: ~/cv">
+        {isLoading && (
+          <p className="absolute inset-0 flex items-center justify-center gap-2 text-lg text-dim">
+            Loading CV <span className="cursor" />
+          </p>
+        )}
+        <iframe
+          src="/Progress Ada Onuoha Resume.pdf"
+          className="w-full pt-4"
+          style={{
+            height: 'calc(100vh - 180px)',
+            minHeight: '600px',
+            opacity: isLoading ? 0 : 1,
+            transition: 'opacity 0.3s ease-in-out'
+          }}
+          title="CV - Progress Ada Onuoha"
+          onLoad={() => setPdfLoaded(true)}
+        />
+      </Pane>
+    </main>
   );
 };
 
