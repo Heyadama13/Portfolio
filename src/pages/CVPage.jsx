@@ -34,7 +34,7 @@ const CVPage = () => {
           Download CV
         </a>
       </div>
-      <Pane title="ada@accra: ~/cv">
+      <Pane title="ada@dev: ~/cv">
         {isLoading && (
           <p className="absolute inset-0 flex items-center justify-center gap-2 text-lg text-dim">
             Loading CV <span className="cursor" />

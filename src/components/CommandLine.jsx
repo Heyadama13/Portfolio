@@ -45,7 +45,7 @@ const CommandLine = () => {
       <form onSubmit={handleSubmit} className="flex items-center gap-2">
         <label htmlFor="command" className="shrink-0 text-dim">
           <span className="sr-only">Type a command to move around the site</span>
-          <span aria-hidden="true"><span className="text-accent">ada@accra</span>:~$</span>
+          <span aria-hidden="true"><span className="text-accent">ada@dev</span>:~$</span>
         </label>
         <input
           id="command"
